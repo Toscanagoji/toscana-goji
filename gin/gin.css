@@ -1,0 +1,1108 @@
+/* =============================================================
+   Beatrix Gin — standalone page styles.
+   Self-contained on purpose: this page does NOT load
+   styles/index.css, whose sage-green chrome and 64px body
+   offset would fight the dark full-bleed layout.
+   ============================================================= */
+
+:root {
+    --ink: #0e130f;
+    --ink-2: #141b16;
+    --ink-3: #1b241d;
+    --cream: #f3f0e6;
+    --cream-70: rgba(243, 240, 230, 0.7);
+    --cream-50: rgba(243, 240, 230, 0.5);
+    --gold: #d9a83a;
+    --red: #b4372a;
+    --line: rgba(243, 240, 230, 0.14);
+    --display: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", sans-serif;
+    --navbar-height: 72px;
+    --gutter: 24px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* keeps anchored sections clear of the fixed navbar */
+    scroll-padding-top: var(--navbar-height);
+}
+
+body.gin-page {
+    margin: 0;
+    padding: 0;
+    background-color: var(--ink);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 400;
+}
+
+p {
+    margin: 0;
+}
+
+ol,
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+/* ------------------------------ Typography ------------------------------ */
+
+.eyebrow {
+    display: block;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.section-title {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    margin-top: 20px;
+}
+
+.card-title {
+    font-family: var(--display);
+    font-size: 26px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.lead {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--cream);
+}
+
+.body {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--cream-70);
+}
+
+.rule {
+    width: 72px;
+    height: 1px;
+    background-color: var(--gold);
+    margin: 28px 0;
+}
+
+/* ------------------------------- Buttons ------------------------------- */
+
+.button {
+    display: inline-block;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    border: 1px solid transparent;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.button-primary {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+}
+
+.button-primary:hover {
+    background-color: transparent;
+    color: var(--gold);
+}
+
+.button-ghost {
+    border-color: var(--line);
+    color: var(--cream);
+}
+
+.button-ghost:hover {
+    border-color: var(--cream);
+}
+
+.button-large {
+    padding: 20px 44px;
+    font-size: 14px;
+}
+
+/* ------------------------------- Navbar -------------------------------- */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--navbar-height);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--gutter);
+    background-color: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.navbar.scrolled {
+    background-color: rgba(14, 19, 15, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom-color: var(--line);
+}
+
+.navbar-title-link {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.navbar-logo {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--gold);
+}
+
+.navbar-title {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--cream);
+}
+
+.navbar-menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 36px;
+}
+
+.navbar-link {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream-70);
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.navbar-link:hover {
+    color: var(--cream);
+    border-bottom-color: var(--gold);
+}
+
+.navbar-cta {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background-color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 12px 24px;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.navbar-cta:hover {
+    background-color: transparent;
+    color: var(--gold);
+}
+
+/* Hamburger — markup and .active class shared with navbarButtons.js */
+.hamburger-menu {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.hamburger-line {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background-color: var(--cream);
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.hamburger-menu.active .hamburger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger-menu.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active .hamburger-line:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.mobile-menu {
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    right: 0;
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 var(--gutter);
+    background-color: rgba(14, 19, 15, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        max-height 0.35s ease,
+        opacity 0.25s ease,
+        padding 0.35s ease;
+}
+
+.mobile-menu.active {
+    max-height: 480px;
+    opacity: 1;
+    padding: 16px var(--gutter) 28px var(--gutter);
+    border-bottom-color: var(--line);
+}
+
+.mobile-menu-link {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream-70);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.mobile-menu-link:hover {
+    color: var(--cream);
+}
+
+.mobile-menu-cta {
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* -------------------------------- Hero --------------------------------- */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--navbar-height) + 64px) 0 96px 0;
+    background:
+        radial-gradient(
+            120% 90% at 78% 35%,
+            rgba(217, 168, 58, 0.16) 0%,
+            rgba(14, 19, 15, 0) 60%
+        ),
+        var(--ink);
+    overflow: hidden;
+}
+
+.hero-inner {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 72px;
+}
+
+.hero-text {
+    flex: 1 1 52%;
+}
+
+.hero-title {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 104px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    margin-top: 18px;
+}
+
+.hero-lead {
+    font-family: var(--display);
+    font-size: 23px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: var(--cream-70);
+    max-width: 30em;
+}
+
+.hero-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+}
+
+.hero-meta {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cream-50);
+}
+
+.hero-image-wrapper {
+    flex: 1 1 48%;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55);
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--cream-50);
+    font-size: 18px;
+    animation: scroll-bob 2.4s ease-in-out infinite;
+}
+
+.scroll-hint:hover {
+    color: var(--gold);
+}
+
+@keyframes scroll-bob {
+    0%,
+    100% {
+        transform: translate(-50%, 0);
+    }
+    50% {
+        transform: translate(-50%, 8px);
+    }
+}
+
+/* ------------------------------ Sections ------------------------------- */
+
+.section {
+    padding: 128px 0;
+}
+
+.section-head {
+    max-width: 760px;
+    margin-bottom: 72px;
+}
+
+.section-head-center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.section-head .lead {
+    margin-top: 24px;
+    color: var(--cream-70);
+}
+
+.section-manifesto {
+    border-top: 1px solid var(--line);
+}
+
+.manifesto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+}
+
+/* ------------------------------- Origine ------------------------------- */
+
+.origine-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 72px;
+    align-items: start;
+}
+
+.figure {
+    margin: 0;
+}
+
+.figure img {
+    width: 100%;
+    height: auto;
+}
+
+.figure figcaption {
+    margin-top: 16px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--cream-50);
+}
+
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.step {
+    padding-left: 72px;
+    position: relative;
+}
+
+.step-number {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-family: var(--display);
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+}
+
+.step-title {
+    font-family: var(--display);
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+/* ------------------------------- Profilo ------------------------------- */
+
+.section-profilo {
+    position: relative;
+    background-image: linear-gradient(
+            rgba(14, 19, 15, 0.9),
+            rgba(14, 19, 15, 0.94)
+        ),
+        url("../images/gin/campo.jpg");
+    background-size: cover;
+    background-position: center;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.profilo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.profilo-card {
+    padding: 44px 32px;
+    background-color: rgba(20, 27, 22, 0.72);
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+/* -------------------------------- Opera -------------------------------- */
+
+.opera-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 72px;
+    align-items: start;
+}
+
+.opera-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.opera-card {
+    display: flex;
+    flex-direction: row;
+    gap: 28px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.opera-card:first-child {
+    border-top: 1px solid var(--line);
+}
+
+.opera-index {
+    flex-shrink: 0;
+    width: 44px;
+    font-family: var(--display);
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    padding-top: 6px;
+}
+
+.figure-sticky {
+    position: sticky;
+    top: calc(var(--navbar-height) + 32px);
+}
+
+/* ------------------------------- Numeri -------------------------------- */
+
+.numbers {
+    padding: 88px 0;
+    background-color: var(--ink-2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    text-align: center;
+}
+
+.number-value {
+    display: block;
+    font-family: var(--display);
+    font-size: 52px;
+    line-height: 1.1;
+    /* Cormorant defaults to old-style figures; stats read better lining. */
+    font-variant-numeric: lining-nums;
+    color: var(--gold);
+}
+
+.number-label {
+    display: block;
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cream-50);
+}
+
+/* ---------------------------- Degustazione ----------------------------- */
+
+.serve-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.serve-card {
+    padding: 44px 36px;
+    border: 1px solid var(--line);
+    text-align: center;
+}
+
+/* --------------------------------- CTA --------------------------------- */
+
+.cta {
+    padding: 140px 0;
+    background-color: var(--ink-2);
+    border-top: 1px solid var(--line);
+}
+
+.cta-inner {
+    max-width: 720px;
+    text-align: center;
+}
+
+.cta-title {
+    font-family: var(--display);
+    font-size: 52px;
+    line-height: 1.15;
+    margin-top: 20px;
+}
+
+.cta-body {
+    margin-top: 20px;
+    color: var(--cream-70);
+}
+
+.cta-price {
+    font-family: var(--display);
+    font-size: 42px;
+    font-variant-numeric: lining-nums;
+    color: var(--gold);
+    margin: 40px 0 32px 0;
+}
+
+.cta-note {
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--cream-50);
+    line-height: 1.8;
+}
+
+.cta-note a {
+    color: var(--cream-70);
+    border-bottom: 1px solid var(--line);
+}
+
+.cta-note a:hover {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+}
+
+/* -------------------------------- Footer ------------------------------- */
+
+.footer {
+    padding: 80px 0 40px 0;
+    background-color: var(--ink);
+    border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+}
+
+.footer-title {
+    font-family: var(--display);
+    font-size: 28px;
+    letter-spacing: 0.1em;
+}
+
+.footer-address {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--cream-50);
+    line-height: 1.8;
+}
+
+.footer-back {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.footer-back:hover {
+    color: var(--cream);
+}
+
+.footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.footer-label {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cream-50);
+    margin-bottom: 6px;
+}
+
+.footer-contacts a {
+    font-size: 15px;
+    color: var(--cream-70);
+}
+
+.footer-contacts a:hover {
+    color: var(--gold);
+}
+
+.footer-contacts i {
+    width: 22px;
+    color: var(--gold);
+}
+
+.footer-bottom {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--cream-50);
+}
+
+/* ------------------------------- Reveal -------------------------------- */
+
+/* Hidden only when JS can bring it back — see the inline script in <head>. */
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js .reveal,
+    .js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .scroll-hint {
+        animation: none;
+    }
+}
+
+/* ============================ Mobile phones ============================ */
+@media screen and (max-width: 767px) {
+    :root {
+        --gutter: 20px;
+    }
+
+    body.gin-page {
+        font-size: 15px;
+    }
+
+    .navbar-title {
+        font-size: 18px;
+    }
+
+    .navbar-logo {
+        height: 34px;
+        width: 34px;
+    }
+
+    .hero {
+        min-height: 0;
+        padding: calc(var(--navbar-height) + 40px) 0 64px 0;
+    }
+
+    .hero-inner {
+        flex-direction: column;
+        gap: 48px;
+        text-align: center;
+    }
+
+    .hero-image-wrapper {
+        order: -1;
+    }
+
+    .hero-image {
+        max-width: 260px;
+    }
+
+    .hero-title {
+        font-size: 60px;
+    }
+
+    .hero-lead {
+        font-size: 19px;
+    }
+
+    .rule {
+        margin: 24px auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        margin-top: 32px;
+    }
+
+    .hero-meta {
+        justify-content: center;
+        gap: 18px;
+        margin-top: 40px;
+        font-size: 10px;
+    }
+
+    .scroll-hint {
+        display: none;
+    }
+
+    .section {
+        padding: 80px 0;
+    }
+
+    .section-head {
+        margin-bottom: 48px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .lead {
+        font-size: 20px;
+    }
+
+    .card-title {
+        font-size: 23px;
+    }
+
+    .manifesto-grid,
+    .origine-grid,
+    .opera-grid,
+    .profilo-grid,
+    .serve-grid,
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .steps {
+        gap: 36px;
+    }
+
+    .step {
+        padding-left: 56px;
+    }
+
+    .step-title {
+        font-size: 24px;
+    }
+
+    .profilo-card,
+    .serve-card {
+        padding: 32px 24px;
+    }
+
+    .figure-sticky {
+        position: static;
+    }
+
+    .numbers {
+        padding: 56px 0;
+    }
+
+    .numbers-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 24px;
+    }
+
+    .number-value {
+        font-size: 38px;
+    }
+
+    .cta {
+        padding: 88px 0;
+    }
+
+    .cta-title {
+        font-size: 34px;
+    }
+
+    .cta-price {
+        font-size: 34px;
+        margin: 32px 0 28px 0;
+    }
+
+    .button-large {
+        width: 100%;
+        text-align: center;
+        padding: 20px 24px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 48px;
+    }
+}
+
+/* ================================ Tablets ============================== */
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    .hero {
+        min-height: 0;
+        padding: calc(var(--navbar-height) + 56px) 0 80px 0;
+    }
+
+    .hero-inner {
+        gap: 48px;
+    }
+
+    .hero-text {
+        flex: 1 1 60%;
+    }
+
+    .hero-image-wrapper {
+        flex: 0 1 40%;
+    }
+
+    /* keeps both hero buttons on a single row at this width */
+    .hero-actions .button {
+        padding: 15px 24px;
+        font-size: 12px;
+    }
+
+    .hero-title {
+        font-size: 76px;
+    }
+
+    .hero-lead {
+        font-size: 20px;
+    }
+
+    .hero-image {
+        max-width: 300px;
+    }
+
+    .section {
+        padding: 96px 0;
+    }
+
+    .section-title {
+        font-size: 38px;
+    }
+
+    .manifesto-grid {
+        gap: 36px;
+    }
+
+    .origine-grid,
+    .opera-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .figure-sticky {
+        position: static;
+        max-width: 420px;
+    }
+
+    .profilo-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .numbers-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .number-value {
+        font-size: 42px;
+    }
+
+    .cta-title {
+        font-size: 44px;
+    }
+}
+
+/* ================= Large tablets and small desktops ==================== */
+@media screen and (min-width: 1025px) and (max-width: 1200px) {
+    .hero-title {
+        font-size: 88px;
+    }
+
+    .hero-inner {
+        gap: 56px;
+    }
+
+    .hero-image {
+        max-width: 380px;
+    }
+
+    .section {
+        padding: 112px 0;
+    }
+
+    .section-title {
+        font-size: 40px;
+    }
+
+    .origine-grid,
+    .opera-grid {
+        gap: 48px;
+    }
+}
+
+/* ============ Below the navbarButtons.js breakpoint (1201px) ============ */
+@media screen and (max-width: 1200px) {
+    .navbar-menu {
+        display: none;
+    }
+
+    .hamburger-menu {
+        display: flex;
+    }
+}
+
+@media screen and (min-width: 1201px) {
+    .mobile-menu {
+        display: none;
+    }
+}

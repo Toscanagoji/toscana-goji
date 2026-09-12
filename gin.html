@@ -1,72 +1,524 @@
-<!DOCTYPE html>
-<html style="height: 100%;">
-  <head>
-    <title>Toscana Goji</title>
-    <link rel="icon" type="image/x-icon" href="./images/toscana-goji-logo.jpeg">
+<!doctype html>
+<html lang="it">
+    <head>
+        <title>Beatrix — Tuscan Goji Gin | Toscana Goji</title>
+        <link
+            rel="icon"
+            type="image/x-icon"
+            href="./images/toscana-goji-logo.jpeg"
+        />
 
-    <meta charset="UTF-8">
-    <meta name="description" content="Bacche di goji selezionate">
-    <meta name="keywords" content="Bacche di goji, Goji, Berries, Gin, Beatrix, ToscanaGoji, Toscana Goji">
-    <meta name="author" content="Daniele Rognini">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8" />
+        <meta
+            name="description"
+            content="Beatrix è l'unico gin distillato con bacche di goji fresche coltivate in Toscana con l'elettrocoltura. Edizione limitata di 130 bottiglie numerate in ceramica e alabastro."
+        />
+        <meta
+            name="keywords"
+            content="Beatrix, gin al goji, gin toscano, Tuscan Goji Gin, gin artigianale, edizione limitata, Toscana Goji, elettrocoltura, gin italiano"
+        />
+        <meta name="author" content="Daniele Rognini" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="canonical" href="https://www.toscanagoji.it/gin.html" />
 
-    <!-- Link styles -->
-    <link rel="stylesheet" href="./styles/index.css">
-    <link rel="stylesheet" href="./gin/index.css">
+        <!-- Social preview -->
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="it_IT" />
+        <meta property="og:site_name" content="Toscana Goji" />
+        <meta property="og:title" content="Beatrix — Tuscan Goji Gin" />
+        <meta
+            property="og:description"
+            content="L'unico gin distillato con bacche di goji fresche coltivate in Toscana. 130 bottiglie numerate in ceramica e alabastro."
+        />
+        <meta
+            property="og:url"
+            content="https://www.toscanagoji.it/gin.html"
+        />
+        <meta
+            property="og:image"
+            content="https://www.toscanagoji.it/images/gin/campo.jpg"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <!-- Link styles -->
+        <link rel="stylesheet" href="./gin/index.css" />
 
-    <!-- Fontawesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  </head>
-  <body class="coming-soon-body">
-    <div class="navbar">
-      <a class="navbar-title-link" href="/index.html">
-        <div class="flex-row navbar-section">
-          <img class="navbar-logo" src="./images/toscana-goji-logo.jpeg" alt="Toscana Goji Logo">
-          <span class="navbar-title">Toscana Goji</span>
+        <!-- Google fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Fontawesome -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+        />
+
+        <script>
+            // Flags JS as available so the reveal animations can start hidden
+            // without hiding the page from users with JS disabled.
+            document.documentElement.classList.add("js");
+        </script>
+    </head>
+    <body class="gin-page">
+        <div class="navbar" id="navbar">
+            <a class="navbar-title-link" href="/index.html">
+                <img
+                    class="navbar-logo"
+                    src="./images/toscana-goji-logo.jpeg"
+                    alt="Logo Toscana Goji"
+                />
+                <span class="navbar-title">Toscana Goji</span>
+            </a>
+
+            <!-- Desktop navigation menu -->
+            <div class="navbar-menu">
+                <a class="navbar-link" href="#storia">Il distillato</a>
+                <a class="navbar-link" href="#origine">L'origine</a>
+                <a class="navbar-link" href="#opera">L'opera</a>
+                <a class="navbar-link" href="#degustazione">Degustazione</a>
+                <a
+                    class="navbar-cta"
+                    href="https://elettro-coltura.com/prodotto/beatrix-gin-toscano/"
+                    target="_blank"
+                    rel="noopener"
+                    >Acquista</a
+                >
+            </div>
+
+            <!-- Hamburger menu button -->
+            <button
+                class="hamburger-menu"
+                onclick="toggleMobileMenu()"
+                aria-label="Apri il menu"
+            >
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
         </div>
-      </a>
 
-      <!-- Desktop navigation menu -->
-      <div class="flex-row navbar-section navbar-desktop-menu">
-        <a class="gin-button" href="/index.html">TORNA A TOSCANA GOJI</a>
-      </div>
+        <!-- Mobile navigation menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a class="mobile-menu-link" href="#storia" onclick="closeMobileMenu()"
+                >Il distillato</a
+            >
+            <a
+                class="mobile-menu-link"
+                href="#origine"
+                onclick="closeMobileMenu()"
+                >L'origine</a
+            >
+            <a class="mobile-menu-link" href="#opera" onclick="closeMobileMenu()"
+                >L'opera</a
+            >
+            <a
+                class="mobile-menu-link"
+                href="#degustazione"
+                onclick="closeMobileMenu()"
+                >Degustazione</a
+            >
+            <a class="mobile-menu-link" href="/index.html"
+                >Torna a Toscana Goji
+                <i class="fa fa-arrow-right" style="font-size: 12px"></i>
+            </a>
+            <a
+                class="navbar-cta mobile-menu-cta"
+                href="https://elettro-coltura.com/prodotto/beatrix-gin-toscano/"
+                target="_blank"
+                rel="noopener"
+                >Acquista</a
+            >
+        </div>
 
-      <!-- Hamburger menu button -->
-      <button class="hamburger-menu" onclick="toggleMobileMenu()" aria-label="Toggle menu">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
-    </div>
+        <!-- ============================ HERO ============================ -->
+        <header class="hero" id="cover">
+            <div class="hero-inner">
+                <div class="hero-text">
+                    <span class="eyebrow">Tuscan Goji Gin · Edizione limitata 2024</span>
+                    <h1 class="hero-title">Beatrix</h1>
+                    <div class="rule"></div>
+                    <p class="hero-lead">
+                        L'incontro tra l'energia della terra e l'arte
+                        distillatoria. L'unico gin prodotto con bacche di goji
+                        fresche coltivate in Toscana, custodito in un manufatto
+                        artistico in ceramica e alabastro.
+                    </p>
+                    <div class="hero-actions">
+                        <a
+                            class="button button-primary"
+                            href="https://elettro-coltura.com/prodotto/beatrix-gin-toscano/"
+                            target="_blank"
+                            rel="noopener"
+                            >Acquista la bottiglia</a
+                        >
+                        <a class="button button-ghost" href="#storia"
+                            >Scopri Beatrix</a
+                        >
+                    </div>
+                    <ul class="hero-meta">
+                        <li>130 bottiglie</li>
+                        <li>Annata 2024</li>
+                        <li>100% Made in Italy</li>
+                    </ul>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img
+                        class="hero-image"
+                        src="./images/gin/bottiglia-hero.jpg"
+                        alt="La bottiglia in ceramica di Beatrix Tuscan Goji Gin tra le piante di goji"
+                        width="933"
+                        height="1400"
+                    />
+                </div>
+            </div>
+            <a class="scroll-hint" href="#storia" aria-label="Vai al contenuto">
+                <i class="fa fa-chevron-down"></i>
+            </a>
+        </header>
 
-    <!-- Mobile navigation menu -->
-    <div class="mobile-menu" id="mobile-menu">
-      <a class="mobile-menu-button gin-button" href="/index.html">TORNA A TOSCANA GOJI</a>
-    </div>
+        <main>
+            <!-- ========================= MANIFESTO ========================= -->
+            <section class="section section-manifesto" id="storia">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <span class="eyebrow">Il distillato</span>
+                        <h2 class="section-title">
+                            Antichi saperi d'Oriente e d'Occidente, nel cuore
+                            della provincia di Pisa
+                        </h2>
+                    </div>
+                    <div class="manifesto-grid">
+                        <p class="lead reveal">
+                            Beatrix è l'unico gin prodotto esclusivamente con
+                            bacche di goji fresche, coltivate in Toscana
+                            attraverso l'elettrocoltura e l'agricoltura
+                            vibrazionale energetica.
+                        </p>
+                        <p class="body reveal">
+                            Il cuore pulsante di questo distillato sono i frutti
+                            della nostra azienda agricola: raccolti a mano,
+                            selezionati uno a uno e lavorati freschi. Ne nasce
+                            un'edizione limitata di sole 130 bottiglie per
+                            l'annata 2024 — un numero che non è una scelta di
+                            marketing, ma il limite naturale di ciò che la terra
+                            ha dato.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
+            <!-- ========================== ORIGINE ========================== -->
+            <section class="section section-origine" id="origine">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <span class="eyebrow">Dalla pianta al calice</span>
+                        <h2 class="section-title">L'origine</h2>
+                    </div>
+                    <div class="origine-grid">
+                        <figure class="figure reveal">
+                            <img
+                                src="./images/gin/raccolta.jpg"
+                                alt="Raccolta manuale delle bacche di goji"
+                                loading="lazy"
+                                width="933"
+                                height="1400"
+                            />
+                        </figure>
+                        <ol class="steps">
+                            <li class="step reveal">
+                                <span class="step-number">01</span>
+                                <h3 class="step-title">Elettrocoltura</h3>
+                                <p class="body">
+                                    Una pratica di agricoltura vibrazionale
+                                    energetica accompagna ogni fase della
+                                    crescita della pianta, dal germoglio al
+                                    frutto maturo.
+                                </p>
+                            </li>
+                            <li class="step reveal">
+                                <span class="step-number">02</span>
+                                <h3 class="step-title">Raccolta manuale</h3>
+                                <p class="body">
+                                    Ogni bacca viene colta e selezionata a mano,
+                                    al punto esatto di maturazione. Nessuna
+                                    meccanizzazione, nessuna essiccazione: solo
+                                    frutto fresco.
+                                </p>
+                            </li>
+                            <li class="step reveal">
+                                <span class="step-number">03</span>
+                                <h3 class="step-title">Lunga infusione</h3>
+                                <p class="body">
+                                    Un lento processo di infusione esalta il
+                                    sapore dei frutti freschi e ne preserva il
+                                    profilo aromatico autentico.
+                                </p>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
 
-    <div class="cover-wrapper">
-      <div class="gin-cover-image"></div>
-    </div>
+            <!-- ========================== PROFILO ========================== -->
+            <section class="section section-profilo" id="profilo">
+                <div class="container">
+                    <div class="section-head section-head-center reveal">
+                        <span class="eyebrow">Profilo sensoriale</span>
+                        <h2 class="section-title">
+                            Un viaggio intenso e seduttivo
+                        </h2>
+                    </div>
+                    <div class="profilo-grid">
+                        <article class="profilo-card reveal">
+                            <h3 class="card-title">Armonia di gusto</h3>
+                            <p class="body">
+                                Il distillato fonde in un connubio equilibrato
+                                il gusto dolce e fruttato delle bacche di goji
+                                con le note amaricanti del ginepro.
+                            </p>
+                        </article>
+                        <article class="profilo-card reveal">
+                            <h3 class="card-title">Frutto fresco</h3>
+                            <p class="body">
+                                L'infusione lenta restituisce al calice il
+                                frutto com'è sulla pianta: pieno, dolce, con la
+                                sua acidità viva.
+                            </p>
+                        </article>
+                        <article class="profilo-card reveal">
+                            <h3 class="card-title">Purezza artigianale</h3>
+                            <p class="body">
+                                La produzione limitata garantisce
+                                un'attenzione meticolosa alla qualità e
+                                all'intensità di ogni singolo lotto.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
 
-    <div class="flex-column coming-soon-cover" id="cover">
-      <div class="flex-row coming-soon-cover-content">
-        <div class="flex-column coming-soon-cover-text-wrapper" >
-          <div class="coming-soon-cover-title">
-            Questa sezione è in lavorazione
-          </div>
-          <div class="coming-soon-cover-subtitle">
-            Per informazioni <a href="mailto:toscanagoji@gmail.com">scrivici a toscanagoji@gmail.com</a>
-          </div>
-      </div>
-    </div>
+            <!-- =========================== OPERA =========================== -->
+            <section class="section section-opera" id="opera">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <span class="eyebrow">Design e simbolismo</span>
+                        <h2 class="section-title">Un'opera da collezionare</h2>
+                        <p class="lead reveal">
+                            Ogni bottiglia è numerata e realizzata a mano da
+                            artigiani toscani. Quattro mestieri diversi per un
+                            solo oggetto.
+                        </p>
+                    </div>
+                    <div class="opera-grid">
+                        <div class="opera-cards">
+                            <article class="opera-card reveal">
+                                <span class="opera-index">I</span>
+                                <div>
+                                    <h3 class="card-title">La bottiglia</h3>
+                                    <p class="body">
+                                        Realizzata in ceramica dalla famiglia
+                                        Liberati, la sua forma richiama le
+                                        antiche anfore etrusche.
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="opera-card reveal">
+                                <span class="opera-index">II</span>
+                                <div>
+                                    <h3 class="card-title">
+                                        Il tappo in alabastro
+                                    </h3>
+                                    <p class="body">
+                                        Creato dalle mani di Bruno Marconato,
+                                        alabastraio dal 1967, riprende la cella
+                                        campanaria della Torre di Pisa.
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="opera-card reveal">
+                                <span class="opera-index">III</span>
+                                <div>
+                                    <h3 class="card-title">L'iconografia</h3>
+                                    <p class="body">
+                                        La decorazione di Roberto Salvadori e
+                                        Valentina Carradossi unisce il mandala
+                                        orientale alla figura di Dante
+                                        Alighieri, la cui corona è intrecciata
+                                        con foglie e frutti di goji.
+                                    </p>
+                                </div>
+                            </article>
+                            <article class="opera-card reveal">
+                                <span class="opera-index">IV</span>
+                                <div>
+                                    <h3 class="card-title">La confezione</h3>
+                                    <p class="body">
+                                        Il distillato è protetto da una
+                                        ricercata cassa in legno di castagno.
+                                    </p>
+                                </div>
+                            </article>
+                        </div>
+                        <figure class="figure figure-sticky reveal">
+                            <img
+                                src="./images/gin/bottiglia-atelier.jpg"
+                                alt="La bottiglia di Beatrix accanto a una Torre di Pisa in ceramica, nell'atelier dell'artigiano"
+                                loading="lazy"
+                                width="933"
+                                height="1400"
+                            />
+                            <figcaption>
+                                L'atelier dove nascono la bottiglia e il suo
+                                tappo.
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </section>
 
-    <!-- Script for the navbar buttons -->
-    <script src="./navbarButtons.js"></script>
-  </body>
+            <!-- ========================== NUMERI ========================== -->
+            <section class="numbers">
+                <div class="container numbers-grid">
+                    <div class="number reveal">
+                        <span class="number-value">130</span>
+                        <span class="number-label">Bottiglie numerate</span>
+                    </div>
+                    <div class="number reveal">
+                        <span class="number-value">2024</span>
+                        <span class="number-label">Annata</span>
+                    </div>
+                    <div class="number reveal">
+                        <span class="number-value">Pisa</span>
+                        <span class="number-label">Origine</span>
+                    </div>
+                    <div class="number reveal">
+                        <span class="number-value">100%</span>
+                        <span class="number-label">Made in Italy</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ======================= DEGUSTAZIONE ======================= -->
+            <section class="section section-degustazione" id="degustazione">
+                <div class="container">
+                    <div class="section-head section-head-center reveal">
+                        <span class="eyebrow">Consigli d'uso</span>
+                        <h2 class="section-title">Come si degusta</h2>
+                        <p class="lead reveal">
+                            Per onorare il lavoro svolto in agricoltura
+                            vibrazionale, consigliamo di servire Beatrix in
+                            calici di vetro sottile o cristallo.
+                        </p>
+                    </div>
+                    <div class="serve-grid">
+                        <article class="serve-card reveal">
+                            <h3 class="card-title">Liscio</h3>
+                            <p class="body">
+                                A temperatura di cantina, per apprezzarne senza
+                                filtri le sfumature fruttate.
+                            </p>
+                        </article>
+                        <article class="serve-card reveal">
+                            <h3 class="card-title">Gin tonic minimalista</h3>
+                            <p class="body">
+                                Un'acqua tonica neutra e una bacca di goji
+                                essiccata come guarnizione. Nient'altro.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================== ACQUISTO ========================== -->
+            <section class="cta" id="acquista">
+                <div class="container cta-inner">
+                    <span class="eyebrow">Disponibile ora</span>
+                    <h2 class="cta-title">Beatrix Gin Toscano</h2>
+                    <p class="cta-body">
+                        Edizione limitata 2024 — bottiglia in ceramica numerata,
+                        tappo in alabastro, cassa in legno di castagno.
+                    </p>
+                    <!-- ponytail: prezzo scritto a mano, allinearlo allo shop se cambia -->
+                    <div class="cta-price">€&nbsp;250,00</div>
+                    <a
+                        class="button button-primary button-large"
+                        href="https://elettro-coltura.com/prodotto/beatrix-gin-toscano/"
+                        target="_blank"
+                        rel="noopener"
+                        >Acquista su ElettroColtura</a
+                    >
+                    <p class="cta-note">
+                        La vendita è curata da
+                        <a
+                            href="https://elettro-coltura.com/prodotto/beatrix-gin-toscano/"
+                            target="_blank"
+                            rel="noopener"
+                            >ElettroColtura Creations</a
+                        >. Per ordini multipli, aziende o confezioni regalo
+                        <a href="mailto:toscanagoji@gmail.com">scrivici</a>.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <!-- =========================== FOOTER =========================== -->
+        <footer class="footer">
+            <div class="container footer-inner">
+                <div class="footer-brand">
+                    <span class="footer-title">Toscana Goji</span>
+                    <p class="footer-address">
+                        Via Bruno Buozzi Pontasserchio, 13<br />
+                        56017 San Giuliano Terme (PI)
+                    </p>
+                    <a class="footer-back" href="/index.html"
+                        >Torna a Toscana Goji
+                        <i class="fa fa-arrow-right" style="font-size: 12px"></i
+                    ></a>
+                </div>
+                <div class="footer-contacts">
+                    <span class="footer-label">Contatti</span>
+                    <a href="tel:+39-3356632652"
+                        ><i class="fa fa-phone"></i> +39 335 663 2652</a
+                    >
+                    <a href="mailto:toscanagoji@gmail.com"
+                        ><i class="fa fa-envelope-o"></i> toscanagoji@gmail.com</a
+                    >
+                    <a
+                        href="https://wa.me/+39-3356632652"
+                        target="_blank"
+                        rel="noopener"
+                        ><i class="fa fa-whatsapp"></i> WhatsApp</a
+                    >
+                    <a
+                        href="https://www.instagram.com/toscana_goji/?locale=it_IT"
+                        target="_blank"
+                        rel="noopener"
+                        ><i class="fa fa-instagram"></i> Instagram</a
+                    >
+                    <a
+                        href="https://www.facebook.com/toscanagoji/"
+                        target="_blank"
+                        rel="noopener"
+                        ><i class="fa fa-facebook"></i> Facebook</a
+                    >
+                </div>
+            </div>
+            <div class="container footer-bottom">
+                <span
+                    >Bevi responsabilmente. Vendita vietata ai minori di 18
+                    anni.</span
+                >
+                <span>© Toscana Goji</span>
+            </div>
+        </footer>
+
+        <!-- Script for the navbar buttons -->
+        <script src="./navbarButtons.js"></script>
+        <!-- Script for the scroll reveal and the sticky navbar -->
+        <script src="./gin/gin.js"></script>
+    </body>
 </html>
