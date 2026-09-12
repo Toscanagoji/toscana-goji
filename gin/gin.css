@@ -605,6 +605,7 @@ ul {
     letter-spacing: 0.1em;
     color: var(--gold);
     padding-top: 6px;
+    text-align: center;
 }
 
 .figure-sticky {
